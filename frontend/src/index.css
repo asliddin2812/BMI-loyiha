@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    @apply bg-background text-textMain min-h-screen overflow-x-hidden relative;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  /* Background glow effect - Oq mavzu uchun moslashtirilgan */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -20%;
+    left: -10%;
+    width: 50%;
+    height: 50%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.05) 0%, rgba(248, 250, 252, 0) 70%);
+    z-index: -50;
+    pointer-events: none;
+  }
+  
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -20%;
+    right: -10%;
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.03) 0%, rgba(248, 250, 252, 0) 70%);
+    z-index: -50;
+    pointer-events: none;
+  }
+}
+
+@layer components {
+  /* Premium Glassmorphism card utilities */
+  .glass-card {
+    @apply bg-surface border border-borderDark rounded-2xl shadow-sm relative overflow-hidden;
+  }
+
+  .glass-panel {
+    @apply bg-surfaceLight border border-borderDark rounded-xl;
+  }
+  
+  /* Input fields */
+  .input-field {
+    @apply w-full bg-surface border border-borderDark rounded-xl px-4 py-3 text-textMain placeholder-textMuted focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary/50 transition-all shadow-sm;
+  }
+
+  /* Primary Button */
+  .btn-primary {
+    @apply relative overflow-hidden bg-primary text-white font-medium px-6 py-3 rounded-xl hover:bg-primaryHover transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 duration-200;
+  }
+
+  /* Secondary Button */
+  .btn-secondary {
+    @apply bg-surfaceLight hover:bg-surface text-textMain font-medium px-6 py-3 rounded-xl border border-borderDark hover:border-gray-300 transition-all hover:shadow-sm duration-200;
+  }
+
+  /* Grid Patterns */
+  .pattern-grid {
+    background-size: 40px 40px;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  }
+  
+  .pattern-grid-lg {
+    background-size: 80px 80px;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+  }
+
+  /* Badge styling */
+  .badge {
+    @apply px-2.5 py-1 rounded-full text-xs font-semibold tracking-wider uppercase border;
+  }
+  
+  .badge-success {
+    @apply bg-success/10 text-success border-success/20;
+  }
+  
+  .badge-danger {
+    @apply bg-danger/10 text-danger border-danger/20 inset-0 animate-pulse-slow;
+  }
+}
+
+/* Custom Webkit Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-black/10 rounded-full hover:bg-black/20 transition-colors;
+}
+
+/* Text glow utilities */
+.text-shadow-glow {
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Leaflet Map Styling */
+.leaflet-container {
+  @apply rounded-2xl border border-borderDark;
+  background: #f1f5f9 !important;
+}
+
+/* Oq mavzu uchun Map tile lari oddiy holatda bo'lishi kerak, filterlarni olib tashlaymiz */
+.leaflet-tile {
+  filter: none;
+}
+
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+  @apply bg-surface text-textMain border border-borderDark shadow-lg;
+}
